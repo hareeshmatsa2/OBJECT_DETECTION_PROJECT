@@ -260,9 +260,9 @@ class DashboardWindow(QMainWindow):
         layout = QHBoxLayout()
         layout.setSpacing(12)
         
-        self.kpi_weather = KpiCard("Detected Weather", "Waiting... ⏳", "#ff007f") # Neon Pink/Fuchsia accent
-        self.kpi_count = KpiCard("Objects Found", "None yet 🚗", "#00ffaa") # Mint Green accent
-        self.kpi_visibility = KpiCard("Visibility Status", "Waiting... ⏳", "#00f0ff") # Electric Cyan accent
+        self.kpi_weather = KpiCard("Detected Weather", "Waiting... ⏳", "#ff6600") # Tactical Cyber Orange accent
+        self.kpi_count = KpiCard("Objects Found", "None yet 🚗", "#00e676") # Tactical Green accent
+        self.kpi_visibility = KpiCard("Visibility Status", "Waiting... ⏳", "#00a8ff") # Deep Ice Blue accent
         self.kpi_alert = KpiCard("Safety Alert Level", "All Clear ✅", "#ffd700") # Solar Gold accent
         
         layout.addWidget(self.kpi_weather)

@@ -221,7 +221,7 @@ class AnalyticsChart(QWidget):
         super(AnalyticsChart, self).__init__(parent)
         
         # Setup Figure
-        self.figure = Figure(figsize=(7, 2.5), dpi=100, facecolor='#120e20')
+        self.figure = Figure(figsize=(7, 2.5), dpi=100, facecolor='#121824')
         self.canvas = FigureCanvas(self.figure)
         
         # Subplots configuration
@@ -242,16 +242,16 @@ class AnalyticsChart(QWidget):
 
     def _format_axes(self, ax, title, ylabel):
         """Applies dark theme styles to Matplotlib axes."""
-        ax.set_facecolor('#050508')
+        ax.set_facecolor('#080c14')
         ax.set_title(title, fontsize=10, color='#ffffff', weight='bold', pad=10)
-        ax.set_ylabel(ylabel, fontsize=9, color='#b0a6d9')
-        ax.tick_params(colors='#b0a6d9', labelsize=8)
+        ax.set_ylabel(ylabel, fontsize=9, color='#8a9ab8')
+        ax.tick_params(colors='#8a9ab8', labelsize=8)
         
         # Border box spines adjustment
         for spine in ax.spines.values():
-            spine.set_color('#2f1a4f')
+            spine.set_color('#26334a')
             
-        ax.grid(True, color='#2f1a4f', linestyle='--', linewidth=0.5)
+        ax.grid(True, color='#26334a', linestyle='--', linewidth=0.5)
 
     def update_charts(self, class_counts, total_count):
         """Redraws charts dynamically at set frame intervals."""
@@ -281,8 +281,8 @@ class AnalyticsChart(QWidget):
             classes = [class_rename.get(c.lower(), c.capitalize()) for c in class_counts.keys()]
             counts = list(class_counts.values())
             # Premium color palette assignment
-            bar_colors = ['#ff007f', '#00f0ff', '#00ffaa', '#ffd700', '#a78bfa']
-            self.ax_bar.bar(classes, counts, color=bar_colors[:len(classes)], width=0.5, edgecolor='#2f1a4f')
+            bar_colors = ['#ff6600', '#00a8ff', '#00e676', '#ffd700', '#8a9ab8']
+            self.ax_bar.bar(classes, counts, color=bar_colors[:len(classes)], width=0.5, edgecolor='#26334a')
             self.ax_bar.set_xticks(range(len(classes)))
             self.ax_bar.set_xticklabels(classes, rotation=15, ha='right')
         else:
@@ -291,7 +291,7 @@ class AnalyticsChart(QWidget):
                              
         # 4. Plot Line Chart (Object count history)
         if self.count_history:
-            self.ax_line.plot(self.count_history, color='#00f0ff', linewidth=2.0, marker='o', markersize=3, markerfacecolor='#ffffff')
+            self.ax_line.plot(self.count_history, color='#00a8ff', linewidth=2.0, marker='o', markersize=3, markerfacecolor='#ffffff')
             self.ax_line.set_ylim(0, max(5, max(self.count_history) + 2))
         else:
             self.ax_line.text(0.5, 0.5, "Awaiting Processing Streams", color='#475569',

@@ -1,18 +1,18 @@
-# Cyberpunk/Sci-Fi Theme Definitions
-# Implements high-tech neon styling (Fuchsia, Cyber Cyan, Solar Gold, Deep Obsidian)
+# Cyberpunk/Sci-Fi Theme Definitions - Titanium & Carbon Orange Tech
+# Implements high-tech masculine styling (Tactical Cyber Orange, Deep Ice Blue, Titanium Gray, Carbon Black)
 
 COLOR_PALETTE = {
-    'bg_main': '#050508',         # Deep cosmic space black
-    'bg_card': '#120e20',         # Translucent nebula obsidian card background
-    'bg_hover': '#1e1438',        # Glowing violet hover state
-    'border': '#2f1a4f',          # Electric violet border
-    'accent_indigo': '#ff007f',   # Neon Fuchsia / Pink
-    'accent_teal': '#00f0ff',     # Electric Cyber Cyan
-    'success_emerald': '#00ffaa', # Mint Green
+    'bg_main': '#080c14',         # Gunmetal dark space background
+    'bg_card': '#121824',         # Steel blue/titanium card background
+    'bg_hover': '#1c2536',        # Dark carbon hover state
+    'border': '#26334a',          # Steel blue borders
+    'accent_indigo': '#ff6600',   # Tactical Cyber Orange / Amber (Vibrant primary)
+    'accent_teal': '#00a8ff',     # Deep Ice Blue / Steel Cyan (Secondary)
+    'success_emerald': '#00e676', # Tactical Green
     'warning_orange': '#ffd700',  # Solar Gold
     'danger_red': '#ff3366',      # Crimson Red
-    'text_primary': '#ffffff',    # Sharp pure white
-    'text_secondary': '#b0a6d9',  # Soft lavender secondary text
+    'text_primary': '#e2e8f0',    # Metallic Silver / Off-white
+    'text_secondary': '#8a9ab8',  # Slate Secondary text
 }
 
 STYLE_SHEET = """
@@ -55,7 +55,8 @@ QLabel#title {
     font-size: 22px;
     font-weight: bold;
     color: %(accent_indigo)s;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
 }
 
 QLabel#subtitle {
@@ -76,6 +77,7 @@ QLabel#kpi_value {
     font-size: 20px;
     font-weight: bold;
     color: %(accent_teal)s;
+    font-family: 'Consolas', monospace;
 }
 
 QLabel#kpi_label {
@@ -100,7 +102,7 @@ QPushButton {
 }
 
 QPushButton:hover {
-    background-color: #2a1554;
+    background-color: #222d42;
     border-color: %(accent_teal)s;
     color: #ffffff;
 }
@@ -110,24 +112,24 @@ QPushButton:pressed {
 }
 
 QPushButton:disabled {
-    background-color: #0b0714;
-    border-color: #1b102e;
-    color: #554a70;
+    background-color: #0b101c;
+    border-color: #172133;
+    color: #495873;
 }
 
 QPushButton#btn_primary {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 %(accent_indigo)s, stop:1 #d946ef);
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 %(accent_indigo)s, stop:1 #ff8800);
     border: 1px solid %(accent_indigo)s;
     color: #ffffff;
 }
 
 QPushButton#btn_primary:hover {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #d946ef, stop:1 %(accent_indigo)s);
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #ff8800, stop:1 %(accent_indigo)s);
     border-color: %(accent_teal)s;
 }
 
 QPushButton#btn_primary:pressed {
-    background-color: #b00058;
+    background-color: #d35400;
 }
 
 QPushButton#btn_success {
@@ -137,8 +139,8 @@ QPushButton#btn_success {
 }
 
 QPushButton#btn_success:hover {
-    background-color: #00cc88;
-    border-color: #00ffcc;
+    background-color: #00c853;
+    border-color: #00ff88;
 }
 
 QPushButton#btn_danger {
@@ -153,7 +155,7 @@ QPushButton#btn_danger:hover {
 
 /* Custom Status Badge */
 QLabel#status_badge {
-    background-color: #08060f;
+    background-color: #05080e;
     border: 1px solid %(border)s;
     border-radius: 6px;
     padding: 6px 12px;
