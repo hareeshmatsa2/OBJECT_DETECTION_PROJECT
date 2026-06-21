@@ -1,0 +1,60 @@
+# Weather-Adaptive Enhanced CWAD-YOLO Model Configuration File
+# Replaces standard YOLO11 structure with Multi-Scale Feature Enhancement:
+# 1. 4 Detection heads (strides: 4, 8, 16, 32) -> Small Object Detection Layer (P2)
+# 2. DK_SCDown downsampling blocks
+# 3. LightSDI feature fusion modules
+# 4. CBAM attention blocks
+
+# Parameters
+nc: 80 # number of classes (default COCO)
+scales: # YOLO11s scale configuration
+  # [depth, width, max_channels]
+  s: [0.50, 0.50, 1024]
+
+# YOLO11s backbone with DK_SCDown downsampling and CBAM attention
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv, [64, 3, 2]]  # 0-P1/2
+  - [-1, 1, Conv, [128, 3, 2]] # 1-P2/4
+  - [-1, 2, C3k2, [128, False, 0.25]]
+  - [-1, 1, DK_SCDown, [256]] # 3-P3/8 (Replaces Conv(3, 2) with Dilated Downsample)
+  - [-1, 2, C3k2, [256, False, 0.25]]
+  - [-1, 1, CBAM, [256]]      # 5-CBAM-P3
+  - [-1, 1, DK_SCDown, [512]] # 6-P4/16
+  - [-1, 2, C3k2, [512, True, 0.25]]
+  - [-1, 1, CBAM, [512]]      # 8-CBAM-P4
+  - [-1, 1, DK_SCDown, [1024]] # 9-P5/32
+  - [-1, 2, C3k2, [1024, True, 0.25]]
+  - [-1, 1, SPPF, [1024, 5]]  # 11-SPPF
+
+# Neck and Head with LightSDI Feature Fusion, CBAM attention, and 4 Detection heads (Small Object layer)
+neck:
+  # Deep-to-shallow fusion
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 12-P4 resolution (stride 16)
+  - [[-1, 8], 1, LightSDI, [512]]              # 13-Fusion between P5-up and P4-CBAM
+  - [-1, 2, C3k2, [512, False, 0.25]]          # 14-P4 neck
+  
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 15-P3 resolution (stride 8)
+  - [[-1, 5], 1, LightSDI, [256]]              # 16-Fusion between P4-up and P3-CBAM
+  - [-1, 2, C3k2, [256, False, 0.25]]          # 17-P3 neck
+  
+  # Small Object Detection Layer neck addition (P2 - stride 4)
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 18-P2 resolution (stride 4)
+  - [[-1, 2], 1, LightSDI, [128]]              # 19-Fusion with P2-backbone
+  - [-1, 2, C3k2, [128, False, 0.25]]          # 20-P2 neck (Small object feature map)
+
+  # Shallow-to-deep fusion
+  - [-1, 1, Conv, [128, 3, 2]]                 # 21-Down to P3 resolution
+  - [[-1, 17], 1, LightSDI, [256]]             # 22-Fusion with P3 neck
+  - [-1, 2, C3k2, [256, False, 0.25]]          # 23-P3 neck output
+  
+  - [-1, 1, Conv, [256, 3, 2]]                 # 24-Down to P4 resolution
+  - [[-1, 14], 1, LightSDI, [512]]             # 25-Fusion with P4 neck
+  - [-1, 2, C3k2, [512, False, 0.25]]          # 26-P4 neck output
+  
+  - [-1, 1, Conv, [512, 3, 2]]                 # 27-Down to P5 resolution
+  - [[-1, 11], 1, LightSDI, [1024]]            # 28-Fusion with P5 neck
+  - [-1, 2, C3k2, [1024, True, 0.25]]          # 29-P5 neck output
+
+  # Detection heads at P2 (stride 4), P3 (stride 8), P4 (stride 16), P5 (stride 32)
+  - [[20, 23, 26, 29], 1, Detect, [nc]]        # 30-Detect head outputs on 4 scales
