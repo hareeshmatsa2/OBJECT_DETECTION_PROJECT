@@ -109,16 +109,16 @@ class WeatherClassifier:
             else:
                 lap_var = cv2.Laplacian(gray, cv2.CV_64F).var()
                 
-                # Close-up or sharp indoor/outdoor scenes (high detail) bypass blurry weather filters
-                if lap_var > 700:
-                    if mean_v < 75:
+                # Check for high color saturation or high sharpness (typical for indoor/clear scenes)
+                if mean_s > 32 or (lap_var > 800 and mean_s > 25):
+                    if mean_v < 60:
                         predicted_class = 'Night'
                     else:
                         predicted_class = 'Clear'
                 else:
-                    # Blurry/low-detail images (typical for outdoor adverse weather)
+                    # Blurry/low-detail/desaturated images (typical for outdoor adverse weather)
                     # 1. Night / Low Light: very low brightness
-                    if mean_v < 75:
+                    if mean_v < 60:
                         predicted_class = 'Night'
                     # 2. Fog: low saturation, low edge variance (hazy details)
                     elif mean_s < 45 and lap_var < 450:

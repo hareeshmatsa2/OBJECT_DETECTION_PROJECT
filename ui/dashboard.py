@@ -4,8 +4,9 @@ import time
 import datetime
 from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, 
                              QFrame, QPushButton, QSlider, QComboBox, QLabel, 
-                             QFileDialog, QTabWidget, QSizePolicy, QMessageBox, QMenu)
-from PySide6.QtCore import Qt, QThread, Signal, Slot
+                             QFileDialog, QTabWidget, QSizePolicy, QMessageBox, QMenu,
+                             QGraphicsOpacityEffect)
+from PySide6.QtCore import Qt, QThread, Signal, Slot, QPropertyAnimation
 from PySide6.QtGui import QAction
 
 from detector import ObjectDetector
@@ -127,12 +128,33 @@ class DashboardWindow(QMainWindow):
         
         # UI components Setup
         self._init_ui()
+        self.start_fade_in_animations()
         
         # Log evaluation metrics on startup to both console and UI
         self.console.log("AI Object Detector loaded. Benchmark metrics retrieved.", "success")
         report_lines = self.detector.print_model_metrics(self.detector.model_name)
         for line in report_lines:
             self.console.appendHtml(f"<font color='#10b981'><b>{line}</b></font>")
+
+    def start_fade_in_animations(self):
+        """Applies smooth fade-in animations to visual workspace on startup."""
+        # 1. Fade-in for main visuals
+        self.tab_opacity = QGraphicsOpacityEffect(self)
+        self.tab_widget.setGraphicsEffect(self.tab_opacity)
+        self.anim_tab = QPropertyAnimation(self.tab_opacity, b"opacity")
+        self.anim_tab.setDuration(1000)
+        self.anim_tab.setStartValue(0.0)
+        self.anim_tab.setEndValue(1.0)
+        self.anim_tab.start()
+        
+        # 2. Fade-in for console logs
+        self.console_opacity = QGraphicsOpacityEffect(self)
+        self.console.setGraphicsEffect(self.console_opacity)
+        self.anim_console = QPropertyAnimation(self.console_opacity, b"opacity")
+        self.anim_console.setDuration(1400)
+        self.anim_console.setStartValue(0.0)
+        self.anim_console.setEndValue(1.0)
+        self.anim_console.start()
 
     def _init_ui(self):
         # 1. Main widget & layout
@@ -244,6 +266,38 @@ class DashboardWindow(QMainWindow):
         self.combo_weather.currentIndexChanged.connect(self.update_weather_mode)
         layout.addWidget(self.combo_weather)
         
+        # Divider line
+        div3 = QFrame()
+        div3.setObjectName("divider")
+        layout.addWidget(div3)
+        
+        # Section: AI Model Parameters
+        lbl_step3 = QLabel("Step 3: Model Parameters")
+        lbl_step3.setObjectName("step_header")
+        layout.addWidget(lbl_step3)
+        
+        # Confidence Slider
+        self.lbl_conf_val = QLabel("Confidence: 20%")
+        self.lbl_conf_val.setStyleSheet("font-size: 11px; color: #8a9ab8; font-weight: bold;")
+        layout.addWidget(self.lbl_conf_val)
+        
+        self.slider_conf = QSlider(Qt.Horizontal)
+        self.slider_conf.setRange(5, 95)
+        self.slider_conf.setValue(20)
+        self.slider_conf.valueChanged.connect(self.update_thresholds)
+        layout.addWidget(self.slider_conf)
+        
+        # IoU Slider
+        self.lbl_iou_val = QLabel("IoU Overlap: 45%")
+        self.lbl_iou_val.setStyleSheet("font-size: 11px; color: #8a9ab8; font-weight: bold;")
+        layout.addWidget(self.lbl_iou_val)
+        
+        self.slider_iou = QSlider(Qt.Horizontal)
+        self.slider_iou.setRange(5, 95)
+        self.slider_iou.setValue(45)
+        self.slider_iou.valueChanged.connect(self.update_thresholds)
+        layout.addWidget(self.slider_iou)
+        
         # Space fill
         layout.addStretch()
         
@@ -308,9 +362,13 @@ class DashboardWindow(QMainWindow):
     
     @Slot()
     def update_thresholds(self):
-        # Hardcoded to optimal balanced confidence threshold for accuracy
-        conf = 0.20
-        iou = 0.45
+        # Read parameters dynamically from the GUI sliders
+        conf = self.slider_conf.value() / 100.0
+        iou = self.slider_iou.value() / 100.0
+        
+        # Update slider label displays
+        self.lbl_conf_val.setText(f"Confidence: {int(conf * 100)}%")
+        self.lbl_iou_val.setText(f"IoU Overlap: {int(iou * 100)}%")
         
         # If worker is active, push configurations live
         if self.worker and self.worker.isRunning():
@@ -586,9 +644,9 @@ class DashboardWindow(QMainWindow):
                 self.lbl_status.setText("System Status: Finished 🟢")
                 self.lbl_status.setStyleSheet("color: #10b981; font-weight: bold; background-color: #16161f;")
                 
-                # Optimal balanced confidence threshold for accuracy
-                conf = 0.25
-                iou = 0.45
+                # Read thresholds dynamically from GUI sliders
+                conf = self.slider_conf.value() / 100.0
+                iou = self.slider_iou.value() / 100.0
                 
                 mode = self.combo_weather.currentText()
                 adaptive = "Auto-Detect" in mode
