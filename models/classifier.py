@@ -109,27 +109,26 @@ class WeatherClassifier:
             else:
                 lap_var = cv2.Laplacian(gray, cv2.CV_64F).var()
                 
-                # 1. Night: very low brightness, or low brightness with high saturation from street lights
-                if mean_v < 95:
-                    if mean_s > 95:
-                        predicted_class = 'Night'
-                    else:
-                        predicted_class = 'Rain'
+                # 1. Night / Low Light: very low brightness (useful to brighten dim rooms)
+                if mean_v < 75:
+                    predicted_class = 'Night'
                 # 2. Fog: low saturation, low edge variance (hazy details)
                 elif mean_s < 45 and lap_var < 600:
                     predicted_class = 'Fog'
                 # 3. Snow: bright and desaturated (white landscapes)
-                else:
+                elif mean_s < 45 and mean_v > 150:
                     white_mask = (v > 170) & (s < 45)
                     white_ratio = np.sum(white_mask) / v.size
-                    if mean_s < 45 and (white_ratio > 0.20 or mean_v > 150):
+                    if white_ratio > 0.20 or mean_v > 150:
                         predicted_class = 'Snow'
-                    # 4. Rain (Overcast/Gloomy day)
-                    elif mean_v < 125:
-                        predicted_class = 'Rain'
-                    # 5. Clear
                     else:
                         predicted_class = 'Clear'
+                # 4. Rain (Overcast/Gloomy day): dark AND low saturation (gray sky/road)
+                elif mean_v < 125 and mean_s < 40:
+                    predicted_class = 'Rain'
+                # 5. Clear (Includes indoor scenes with typical warmth/saturation)
+                else:
+                    predicted_class = 'Clear'
             
             confidences = {c: 0.0125 for c in WEATHER_CLASSES}
             confidences[predicted_class] = 0.95

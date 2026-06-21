@@ -59,9 +59,6 @@ class ObjectDetector:
         
         # Color mapping (modern HSL tech palette)
         self.colors = self._generate_colors()
-        
-        # Print metrics to standard output console
-        self.print_model_metrics(self.model_name)
 
     def _load_yolo_model(self, weights_path):
         """Loads the YOLO detection model (supports fallback if custom weights are missing)."""
@@ -275,7 +272,7 @@ class ObjectDetector:
         
         # Phase 3: Bounding Box Detection (CWAD-YOLO)
         t_det_start = time.time()
-        results = self.detector(enhanced_img, conf=conf_thres, iou=iou_thres, device=self.device, verbose=False)
+        results = self.detector(enhanced_img, conf=conf_thres, iou=iou_thres, device=self.device, verbose=False, imgsz=640)
         det_latency = int((time.time() - t_det_start) * 1000)
         
         # Postprocessing and Annotation drawing

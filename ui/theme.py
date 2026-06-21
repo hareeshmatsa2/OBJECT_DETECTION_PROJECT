@@ -1,18 +1,18 @@
-# Professional Dark Mode Stylesheet and Theme Definitions
-# Implements modern tech styling (Indigo, Teal, Emerald, Dark Slate) and Inter-like font styling.
+# Cyberpunk/Sci-Fi Theme Definitions
+# Implements high-tech neon styling (Fuchsia, Cyber Cyan, Solar Gold, Deep Obsidian)
 
 COLOR_PALETTE = {
-    'bg_main': '#0c0c0e',         # Ultra dark main app background
-    'bg_card': '#16161f',         # Card background
-    'bg_hover': '#22222e',        # Hover states
-    'border': '#272735',          # Subtle boundaries
-    'accent_indigo': '#6366f1',   # Primary button / active states
-    'accent_teal': '#06b6d4',     # Secondary / highlight indicators
-    'success_emerald': '#10b981', # Green status / verified objects
-    'warning_orange': '#f97316',  # Alert/Manual mode indicators
-    'danger_red': '#ef4444',      # Stop / cancel actions
-    'text_primary': '#f8fafc',    # Sharp off-white body text
-    'text_secondary': '#94a3b8',  # Faded slate secondary info
+    'bg_main': '#050508',         # Deep cosmic space black
+    'bg_card': '#120e20',         # Translucent nebula obsidian card background
+    'bg_hover': '#1e1438',        # Glowing violet hover state
+    'border': '#2f1a4f',          # Electric violet border
+    'accent_indigo': '#ff007f',   # Neon Fuchsia / Pink
+    'accent_teal': '#00f0ff',     # Electric Cyber Cyan
+    'success_emerald': '#00ffaa', # Mint Green
+    'warning_orange': '#ffd700',  # Solar Gold
+    'danger_red': '#ff3366',      # Crimson Red
+    'text_primary': '#ffffff',    # Sharp pure white
+    'text_secondary': '#b0a6d9',  # Soft lavender secondary text
 }
 
 STYLE_SHEET = """
@@ -21,14 +21,14 @@ QMainWindow {
 }
 
 QWidget {
-    font-family: 'Segoe UI', 'SF Pro Display', 'Outfit', sans-serif;
+    font-family: 'Century Gothic', 'SF Pro Display', 'Outfit', 'Trebuchet MS', sans-serif;
     color: %(text_primary)s;
 }
 
 /* Sidebar Panel */
 QFrame#sidebar {
     background-color: %(bg_card)s;
-    border-right: 1px solid %(border)s;
+    border-right: 2px solid %(border)s;
     border-radius: 0px;
 }
 
@@ -40,7 +40,8 @@ QFrame#card {
 }
 
 QFrame#card:hover {
-    border-color: %(accent_indigo)s;
+    border-color: %(accent_teal)s;
+    background-color: %(bg_hover)s;
 }
 
 QFrame#divider {
@@ -51,23 +52,24 @@ QFrame#divider {
 
 /* Text Headings */
 QLabel#title {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: bold;
-    color: %(text_primary)s;
-    letter-spacing: 0.5px;
+    color: %(accent_indigo)s;
+    letter-spacing: 1px;
 }
 
 QLabel#subtitle {
-    font-size: 12px;
+    font-size: 11px;
     color: %(text_secondary)s;
+    font-weight: 500;
 }
 
 QLabel#step_header {
     font-size: 12px;
     font-weight: bold;
-    color: %(accent_indigo)s;
+    color: %(accent_teal)s;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 QLabel#kpi_value {
@@ -77,10 +79,11 @@ QLabel#kpi_value {
 }
 
 QLabel#kpi_label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     color: %(text_secondary)s;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 /* Buttons Styling */
@@ -90,12 +93,14 @@ QPushButton {
     border-radius: 8px;
     padding: 10px 18px;
     font-weight: bold;
-    font-size: 12px;
+    font-size: 11px;
     color: %(text_primary)s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 QPushButton:hover {
-    background-color: #1e1e2c;
+    background-color: #2a1554;
     border-color: %(accent_teal)s;
     color: #ffffff;
 }
@@ -105,39 +110,35 @@ QPushButton:pressed {
 }
 
 QPushButton:disabled {
-    background-color: #101016;
-    border-color: #1a1a24;
-    color: #475569;
+    background-color: #0b0714;
+    border-color: #1b102e;
+    color: #554a70;
 }
 
 QPushButton#btn_primary {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 %(accent_indigo)s, stop:1 #4f46e5);
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 %(accent_indigo)s, stop:1 #d946ef);
     border: 1px solid %(accent_indigo)s;
     color: #ffffff;
 }
 
 QPushButton#btn_primary:hover {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #4f46e5, stop:1 #6366f1);
-    border-color: #6366f1;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #d946ef, stop:1 %(accent_indigo)s);
+    border-color: %(accent_teal)s;
 }
 
 QPushButton#btn_primary:pressed {
-    background-color: #4338ca;
+    background-color: #b00058;
 }
 
 QPushButton#btn_success {
     background-color: %(success_emerald)s;
     border: 1px solid %(success_emerald)s;
-    color: #ffffff;
+    color: #000000;
 }
 
 QPushButton#btn_success:hover {
-    background-color: #059669;
-    border-color: #059669;
-}
-
-QPushButton#btn_success:pressed {
-    background-color: #047857;
+    background-color: #00cc88;
+    border-color: #00ffcc;
 }
 
 QPushButton#btn_danger {
@@ -147,22 +148,18 @@ QPushButton#btn_danger {
 }
 
 QPushButton#btn_danger:hover {
-    background-color: #dc2626;
-    border-color: #dc2626;
-}
-
-QPushButton#btn_danger:pressed {
-    background-color: #b91c1c;
+    background-color: #e11d48;
 }
 
 /* Custom Status Badge */
 QLabel#status_badge {
-    background-color: #111827;
+    background-color: #08060f;
     border: 1px solid %(border)s;
     border-radius: 6px;
     padding: 6px 12px;
     font-weight: bold;
     font-size: 11px;
+    color: %(accent_teal)s;
 }
 
 /* Sliders */
@@ -240,7 +237,8 @@ QTabBar::tab {
     padding: 10px 20px;
     margin-right: 4px;
     font-weight: bold;
-    font-size: 12px;
+    font-size: 11px;
+    text-transform: uppercase;
 }
 
 QTabBar::tab:selected {

@@ -30,7 +30,7 @@ class InferenceWorker(QThread):
         self.running = False
         
         # Configurations passed dynamically from sliders/toggles
-        self.conf_threshold = 0.25
+        self.conf_threshold = 0.20
         self.iou_threshold = 0.45
         self.enabled_classes = None
         self.adaptive_mode = True
@@ -260,10 +260,10 @@ class DashboardWindow(QMainWindow):
         layout = QHBoxLayout()
         layout.setSpacing(12)
         
-        self.kpi_weather = KpiCard("Detected Weather", "Waiting... ⏳", "#f97316") # Orange accent
-        self.kpi_count = KpiCard("Objects Found", "None yet 🚗", "#10b981") # Emerald accent
-        self.kpi_visibility = KpiCard("Visibility Status", "Waiting... ⏳", "#6366f1") # Indigo accent
-        self.kpi_alert = KpiCard("Safety Alert Level", "All Clear ✅", "#06b6d4") # Teal/Cyan accent
+        self.kpi_weather = KpiCard("Detected Weather", "Waiting... ⏳", "#ff007f") # Neon Pink/Fuchsia accent
+        self.kpi_count = KpiCard("Objects Found", "None yet 🚗", "#00ffaa") # Mint Green accent
+        self.kpi_visibility = KpiCard("Visibility Status", "Waiting... ⏳", "#00f0ff") # Electric Cyan accent
+        self.kpi_alert = KpiCard("Safety Alert Level", "All Clear ✅", "#ffd700") # Solar Gold accent
         
         layout.addWidget(self.kpi_weather)
         layout.addWidget(self.kpi_count)
@@ -309,7 +309,7 @@ class DashboardWindow(QMainWindow):
     @Slot()
     def update_thresholds(self):
         # Hardcoded to optimal balanced confidence threshold for accuracy
-        conf = 0.25
+        conf = 0.20
         iou = 0.45
         
         # If worker is active, push configurations live
